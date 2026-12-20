@@ -5,9 +5,9 @@ Open `index.html` (or deploy the folder as a static site).
 
 **Live site:** https://aadikrishna369.github.io/cadencelock-lite/
 
-**Screenshot/Recordings:
+**Screenshot/Recordings:**
 
-**<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/ebea247a-2af7-4034-98fd-6ef3a43e951e" />
+<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/ebea247a-2af7-4034-98fd-6ef3a43e951e" />
 
 https://github.com/user-attachments/assets/3163aa85-937e-4e7b-a542-bf9529564d06
 
@@ -59,9 +59,3 @@ So the slider sets how many milliseconds of error cost you the entire gap: dragg
 
 In **Normalized Rhythm** mode the typed gaps are first multiplied by `sum(expected) / sum(actual)`, so typing the whole phrase uniformly 1.5x slower is forgiven and only the relative rhythm is compared. (For a single isolated gap that scaling makes it match exactly, so it would score 100%.)
 
-## Files
-| File | Role |
-|---|---|
-| `index.html` | Semantic layout: `<main>`, `<section>`, `<form>`, `<output>` |
-| `style.css` | Dark theme, responsive grid, CSS custom properties for the match / mismatch states |
-| `app.js` | `capture()`, `getIntervals()`, `score()`, enrollment, verification, chart and history |
