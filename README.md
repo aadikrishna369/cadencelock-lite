@@ -5,8 +5,11 @@ Open `index.html` (or deploy the folder as a static site).
 
 **Live site:** https://aadikrishna369.github.io/cadencelock-lite/
 
-**Screenshot:**<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/ebea247a-2af7-4034-98fd-6ef3a43e951e" />
+**Screenshot/Recordings:
 
+**<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/ebea247a-2af7-4034-98fd-6ef3a43e951e" />
+
+https://github.com/user-attachments/assets/3163aa85-937e-4e7b-a542-bf9529564d06
 
 ## How it works
 1. **Enroll:** type a passphrase (e.g. `script wars 2026`) 3 times. The first rep sets the phrase; reps 2 and 3 must match it exactly. The per-gap average of the 3 reps is saved to `localStorage` as the rhythm profile.
