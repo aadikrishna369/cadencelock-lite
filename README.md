@@ -4,7 +4,8 @@ Vanilla HTML + CSS + JavaScript. No frameworks, no biometric/math libraries, no 
 Open `index.html` (or deploy the folder as a static site).
 
 **Live site:** https://aadikrishna369.github.io/cadencelock-lite/
-**Screenshots / recording:**<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/ebea247a-2af7-4034-98fd-6ef3a43e951e" />
+
+**Screenshot:**<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/ebea247a-2af7-4034-98fd-6ef3a43e951e" />
 
 
 ## How it works
