@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CadenceLock (Lite)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">CL</span>
+    <div>
+      <h1>CADENCE<b>LOCK</b> <small>(Lite)</small></h1>
+      <p>Keystroke rhythm authenticator</p>
+    </div>
+  </div>
+  <div class="profile">
+    <span id="profileChip" class="chip">No profile enrolled</span>
+    <button id="resetBtn" class="btn ghost" type="button" hidden>Reset profile</button>
+  </div>
+</header>
+
+<main id="main" class="layout">
+
+  <section class="card auth" aria-labelledby="h-auth">
+    <h2 id="h-auth" class="sr-only">Authenticator</h2>
+
+    <fieldset class="seg">
+      <legend class="sr-only">Mode</legend>
+      <label><input type="radio" name="mode" value="enroll" checked><span>1 &middot; Enroll</span></label>
+      <label><input type="radio" name="mode" value="unlock"><span>2 &middot; Unlock</span></label>
+    </fieldset>
+
+    <!-- ENROLL -->
+    <form id="enrollForm" class="pane" autocomplete="off" novalidate>
+      <label for="enrollInput">Pick a passphrase and type it <b>3 times</b> <span class="hint">e.g. script wars 2026</span></label>
+      <input id="enrollInput" class="field" type="text" maxlength="64" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="enrollMsg">
+      <ol id="dots" class="dots" aria-label="Enrollment progress"><li></li><li></li><li></li></ol>
+      <p id="enrollMsg" class="msg" role="status" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn primary" type="submit">Record repetition</button>
+        <button id="enrollRestart" class="btn" type="button">Start over</button>
+      </div>
+      <p class="tiny">Pasting and held-down key repeats are ignored. Backspace removes its timing too.</p>
+    </form>
+
+    <!-- UNLOCK -->
+    <form id="unlockForm" class="pane" autocomplete="off" novalidate hidden>
+      <div class="lockrow">
+        <svg id="lock" class="lock locked" viewBox="0 0 48 56" width="56" height="64" aria-hidden="true">
+          <path class="shackle" d="M15 26V17a9 9 0 0 1 18 0v9" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+          <rect class="body" x="7" y="25" width="34" height="27" rx="7"/>
+          <circle class="hole" cx="24" cy="37" r="3.6"/>
+        </svg>
+        <div class="grow">
+          <label for="unlockInput">Type your passphrase</label>
+          <input id="unlockInput" class="field" type="text" maxlength="64" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="verdictText">
+        </div>
+      </div>
+
+      <div class="settings">
+        <div class="setting">
+          <label for="tol">Tolerance <output id="tolOut" for="tol">&plusmn;250 ms</output></label>
+          <input id="tol" type="range" min="60" max="600" step="10" value="250">
+          <span class="tiny">Strict &larr; &rarr; Forgiving</span>
+        </div>
+        <label class="switch"><input id="norm" type="checkbox" role="switch"> <span>Normalized rhythm <em>(ignore overall speed)</em></span></label>
+      </div>
+
+      <div class="meter-wrap">
+        <div class="meter-head"><span>Rhythm similarity</span><output id="simOut" for="unlockInput tol norm">&mdash;</output></div>
+        <div class="meter" aria-hidden="true"><div id="meterFill" class="meter-fill"></div><i class="mark" style="left:70%"></i></div>
+        <p class="tiny">Access is granted at 70% or higher.</p>
+      </div>
+
+      <div id="verdict" class="verdict" role="status" aria-live="polite"><span id="verdictText">Type your passphrase and press Enter.</span></div>
+
+      <div class="row">
+        <button class="btn primary" type="submit">Verify rhythm</button>
+        <button id="unlockClear" class="btn" type="button">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card chartcard" aria-labelledby="h-chart">
+    <h2 id="h-chart">Cadence &middot; expected vs actual</h2>
+    <p class="legend"><span><i class="sw exp"></i>Expected gap</span><span><i class="sw ok"></i>Close</span><span><i class="sw mid"></i>Drifting</span><span><i class="sw bad"></i>Off</span></p>
+    <div id="chart" class="chart" role="group" aria-label="Per-character timing comparison"></div>
+    <p id="chartStats" class="tiny stats"></p>
+  </section>
+
+  <section class="card histcard" aria-labelledby="h-hist">
+    <h2 id="h-hist">Recent unlock attempts</h2>
+    <ol id="history" class="history"></ol>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
