@@ -3,8 +3,9 @@
 Vanilla HTML + CSS + JavaScript. No frameworks, no biometric/math libraries, no build step.
 Open `index.html` (or deploy the folder as a static site).
 
-**Live site:** _paste your deployed URL here_
-**Screenshots / recording:** _add `screenshot.png` or a short screen recording here_
+**Live site:** https://aadikrishna369.github.io/cadencelock-lite/
+**Screenshots / recording:**<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/ebea247a-2af7-4034-98fd-6ef3a43e951e" />
+
 
 ## How it works
 1. **Enroll:** type a passphrase (e.g. `script wars 2026`) 3 times. The first rep sets the phrase; reps 2 and 3 must match it exactly. The per-gap average of the 3 reps is saved to `localStorage` as the rhythm profile.
